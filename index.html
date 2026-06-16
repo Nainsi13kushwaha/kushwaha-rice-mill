@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kushwaha Rice Mill</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-bg"></div>
+    <div class="header-content">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-wheat-awn"></i></div>
+        <div class="logo-text">
+          <h1 class="mill-title">Kushwaha Rice Mill</h1>
+          <p class="mill-subtitle">कुशवाहा राइस मिल — गुणवत्ता की गारंटी</p>
+        </div>
+      </div>
+      <div class="header-date" id="headerDate"></div>
+    </div>
+
+    <!-- NAV TABS -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('attendance')" id="tab-attendance">
+        <i class="fas fa-clipboard-list"></i> Attendance
+      </button>
+      <button class="tab-btn" onclick="showTab('queue')" id="tab-queue">
+        <i class="fas fa-ticket-alt"></i> Daily Queue
+      </button>
+      <button class="tab-btn" onclick="showTab('registrations')" id="tab-registrations">
+        <i class="fas fa-user-check"></i> Registrations
+      </button>
+      <button class="tab-btn" onclick="showTab('records')" id="tab-records">
+        <i class="fas fa-database"></i> Records
+      </button>
+      <button class="tab-btn" onclick="showTab('calculator')" id="tab-calculator">
+        <i class="fas fa-calculator"></i> Calculator
+      </button>
+      <a href="registration.html" target="_blank" class="tab-btn reg-link-btn">
+        <i class="fas fa-external-link-alt"></i> Customer Registration
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-container">
+
+    <!-- ====== TAB 1: ATTENDANCE / ADD ENTRY ====== -->
+    <section id="attendance" class="tab-section active">
+      <div class="section-header">
+        <h2><i class="fas fa-user-plus"></i> नया रिकॉर्ड जोड़ें</h2>
+        <p>Customer की जानकारी और quantity यहाँ दर्ज करें</p>
+      </div>
+
+      <div class="form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="entryDate"><i class="fas fa-calendar-alt"></i> तारीख</label>
+            <input type="date" id="entryDate" class="form-input"/>
+          </div>
+          <div class="form-group">
+            <label for="customerName"><i class="fas fa-user"></i> Customer का नाम</label>
+            <input type="text" id="customerName" class="form-input" placeholder="नाम लिखें..."/>
+          </div>
+          <div class="form-group">
+            <label for="customerPhone"><i class="fas fa-phone"></i> मोबाइल नंबर (Optional)</label>
+            <input type="tel" id="customerPhone" class="form-input" placeholder="मोबाइल नंबर..."/>
+          </div>
+          <div class="form-group">
+            <label for="riceType"><i class="fas fa-seedling"></i> चावल का प्रकार</label>
+            <select id="riceType" class="form-input">
+              <option value="">-- चुनें --</option>
+              <option value="Basmati">बासमती</option>
+              <option value="Sella">सेला</option>
+              <option value="PR-11">PR-11</option>
+              <option value="PR-14">PR-14</option>
+              <option value="Sharbati">शरबती</option>
+              <option value="Other">अन्य</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quantity"><i class="fas fa-weight-hanging"></i> Quantity (kg)</label>
+            <input type="number" id="quantity" class="form-input" placeholder="kg में..." min="0"/>
+          </div>
+          <div class="form-group">
+            <label for="pricePerKg"><i class="fas fa-rupee-sign"></i> Rate (₹ per kg)</label>
+            <input type="number" id="pricePerKg" class="form-input" placeholder="₹ rate..." min="0" step="0.01"/>
+          </div>
+          <div class="form-group">
+            <label for="status"><i class="fas fa-toggle-on"></i> Status</label>
+            <select id="status" class="form-input">
+              <option value="Present">✅ Present</option>
+              <option value="Pending">⏳ Pending</option>
+              <option value="Absent">❌ Absent</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="paymentStatus"><i class="fas fa-money-bill-wave"></i> Payment</label>
+            <select id="paymentStatus" class="form-input">
+              <option value="Paid">💰 Paid</option>
+              <option value="Unpaid">🔴 Unpaid</option>
+              <option value="Partial">🟡 Partial</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="notes"><i class="fas fa-sticky-note"></i> Note (Optional)</label>
+          <textarea id="notes" class="form-input" rows="2" placeholder="कोई अतिरिक्त जानकारी..."></textarea>
+        </div>
+
+        <div class="total-preview" id="totalPreview" style="display:none;">
+          <span><i class="fas fa-calculator"></i> कुल राशि:</span>
+          <span class="total-amount" id="totalAmount">₹ 0</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="addRecord()">
+            <i class="fas fa-plus-circle"></i> रिकॉर्ड जोड़ें
+          </button>
+          <button class="btn btn-secondary" onclick="clearForm()">
+            <i class="fas fa-times-circle"></i> Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- STATS CARDS -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card" style="--clr: #6c63ff;">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="totalCustomers">0</span>
+            <span class="stat-label">Total Customers</span>
+          </div>
+        </div>
+        <div class="stat-card" style="--clr: #28c76f;">
+          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="presentToday">0</span>
+            <span class="stat-label">Present Today</span>
+          </div>
+        </div>
+        <div class="stat-card" style="--clr: #ff9f43;">
+          <div class="stat-icon"><i class="fas fa-weight"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="totalQty">0 kg</span>
+            <span class="stat-label">Total Quantity</span>
+          </div>
+        </div>
+        <div class="stat-card" style="--clr: #ea5455;">
+          <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="totalRevenue">₹0</span>
+            <span class="stat-label">Total Revenue</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== TAB: DAILY QUEUE ====== -->
+    <section id="queue" class="tab-section">
+      <div class="section-header">
+        <h2><i class="fas fa-ticket-alt"></i> आज का Queue — <span id="queueTodayDate"></span></h2>
+        <p>आज mill में कितने customers हैं — status देखें और update करें</p>
+      </div>
+
+      <!-- Queue Settings -->
+      <div class="queue-settings-bar">
+        <div class="qs-item">
+          <label><i class="fas fa-clock"></i> Mill खुलने का समय</label>
+          <input type="time" id="millOpenTime" class="form-input" value="08:00" onchange="renderQueueList()" style="width:130px;"/>
+        </div>
+        <div class="qs-item">
+          <label><i class="fas fa-hourglass-half"></i> प्रति customer समय (मिनट)</label>
+          <input type="number" id="avgTimePerCustomer" class="form-input" value="30" min="5" max="120" onchange="renderQueueList()" style="width:100px;"/>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="showTab('attendance')">
+          <i class="fas fa-plus"></i> नया Customer जोड़ें
+        </button>
+      </div>
+
+      <!-- Queue Stats -->
+      <div class="queue-stats">
+        <div class="qs-card" style="--qc:#6c63ff"><i class="fas fa-users"></i><div><span id="q_total">0</span><small>आज Total</small></div></div>
+        <div class="qs-card" style="--qc:#ff9f43"><i class="fas fa-hourglass-start"></i><div><span id="q_waiting">0</span><small>Waiting</small></div></div>
+        <div class="qs-card" style="--qc:#00cfe8"><i class="fas fa-cog fa-spin"></i><div><span id="q_serving">0</span><small>In Process</small></div></div>
+        <div class="qs-card" style="--qc:#28c76f"><i class="fas fa-check-double"></i><div><span id="q_done">0</span><small>Completed</small></div></div>
+      </div>
+
+      <!-- Queue Live Banner -->
+      <div class="queue-banner" id="queueBanner">
+        <div class="qb-left">
+          <div class="qb-label">🟢 अभी Mill में</div>
+          <div class="qb-big" id="qb_serving_name">—</div>
+        </div>
+        <div class="qb-mid">
+          <div class="qb-label">⏳ Next Customer</div>
+          <div class="qb-next" id="qb_next_name">—</div>
+        </div>
+        <div class="qb-right">
+          <div class="qb-label">📋 Queue बाकी</div>
+          <div class="qb-count" id="qb_remaining">0</div>
+        </div>
+      </div>
+
+      <!-- Queue List -->
+      <div class="queue-list" id="queueList">
+        <div class="empty-state"><i class="fas fa-inbox"></i><p>आज कोई customer नहीं जोड़ा गया।</p></div>
+      </div>
+    </section>
+
+    <!-- ====== TAB: REGISTRATIONS (from registration page) ====== -->
+    <section id="registrations" class="tab-section">
+      <div class="section-header">
+        <h2><i class="fas fa-user-check"></i> Customer Registrations</h2>
+        <p>Registration page से आई customer requests यहाँ दिखेंगी</p>
+      </div>
+
+      <div class="reg-action-bar">
+        <a href="registration.html" target="_blank" class="btn btn-primary">
+          <i class="fas fa-external-link-alt"></i> Registration Page खोलें
+        </a>
+        <button class="btn btn-danger btn-sm" onclick="clearAllRegistrations()">
+          <i class="fas fa-trash"></i> सब Clear
+        </button>
+        <button class="btn btn-success btn-sm" onclick="exportRegCSV()">
+          <i class="fas fa-file-csv"></i> Export CSV
+        </button>
+      </div>
+
+      <div class="reg-cards-grid" id="regCardsGrid">
+        <div class="empty-state" style="grid-column:1/-1">
+          <i class="fas fa-inbox"></i>
+          <p>अभी कोई registration नहीं आई। Customer registration page से register करें।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== TAB 3: RECORDS ====== -->
+    <section id="records" class="tab-section">
+      <div class="section-header">
+        <h2><i class="fas fa-table"></i> सभी Records</h2>
+        <p>Customer के सभी entries यहाँ देखें, खोजें और Delete करें</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="नाम से खोजें..." oninput="filterRecords()"/>
+        </div>
+        <input type="date" id="filterDate" class="form-input filter-date" onchange="filterRecords()" placeholder="तारीख से फ़िल्टर"/>
+        <select id="filterStatus" class="form-input filter-select" onchange="filterRecords()">
+          <option value="">All Status</option>
+          <option value="Present">Present</option>
+          <option value="Pending">Pending</option>
+          <option value="Absent">Absent</option>
+        </select>
+        <button class="btn btn-danger btn-sm" onclick="clearAllData()">
+          <i class="fas fa-trash-alt"></i> सब Delete
+        </button>
+        <button class="btn btn-success btn-sm" onclick="exportCSV()">
+          <i class="fas fa-file-csv"></i> Export CSV
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table" id="recordsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><i class="fas fa-calendar"></i> तारीख</th>
+              <th><i class="fas fa-user"></i> नाम</th>
+              <th><i class="fas fa-phone"></i> मोबाइल</th>
+              <th><i class="fas fa-seedling"></i> प्रकार</th>
+              <th><i class="fas fa-weight"></i> Qty (kg)</th>
+              <th><i class="fas fa-rupee-sign"></i> Rate</th>
+              <th><i class="fas fa-rupee-sign"></i> Total</th>
+              <th><i class="fas fa-info-circle"></i> Status</th>
+              <th><i class="fas fa-credit-card"></i> Payment</th>
+              <th><i class="fas fa-cog"></i> Action</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr class="empty-row">
+              <td colspan="11">
+                <div class="empty-state">
+                  <i class="fas fa-inbox"></i>
+                  <p>कोई record नहीं है। पहले Attendance tab में record जोड़ें।</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====== TAB 3: CALCULATOR ====== -->
+    <section id="calculator" class="tab-section">
+      <div class="section-header">
+        <h2><i class="fas fa-calculator"></i> Calculator</h2>
+        <p>तेज़ और आसान गणना के लिए</p>
+      </div>
+
+      <div class="calc-wrapper">
+        <div class="calculator">
+          <div class="calc-display">
+            <div class="calc-expression" id="calcExpression"></div>
+            <div class="calc-result" id="calcResult">0</div>
+          </div>
+          <div class="calc-buttons">
+            <button class="calc-btn btn-clear span2" onclick="calcClear()">AC</button>
+            <button class="calc-btn btn-clear" onclick="calcDel()"><i class="fas fa-backspace"></i></button>
+            <button class="calc-btn btn-op" onclick="calcInput('%')">%</button>
+
+            <button class="calc-btn btn-num" onclick="calcInput('7')">7</button>
+            <button class="calc-btn btn-num" onclick="calcInput('8')">8</button>
+            <button class="calc-btn btn-num" onclick="calcInput('9')">9</button>
+            <button class="calc-btn btn-op" onclick="calcInput('÷')">÷</button>
+
+            <button class="calc-btn btn-num" onclick="calcInput('4')">4</button>
+            <button class="calc-btn btn-num" onclick="calcInput('5')">5</button>
+            <button class="calc-btn btn-num" onclick="calcInput('6')">6</button>
+            <button class="calc-btn btn-op" onclick="calcInput('×')">×</button>
+
+            <button class="calc-btn btn-num" onclick="calcInput('1')">1</button>
+            <button class="calc-btn btn-num" onclick="calcInput('2')">2</button>
+            <button class="calc-btn btn-num" onclick="calcInput('3')">3</button>
+            <button class="calc-btn btn-op" onclick="calcInput('-')">−</button>
+
+            <button class="calc-btn btn-num span2" onclick="calcInput('0')">0</button>
+            <button class="calc-btn btn-num" onclick="calcInput('.')">.</button>
+            <button class="calc-btn btn-op" onclick="calcInput('+')">+</button>
+
+            <button class="calc-btn btn-equal span4" onclick="calcEquals()">=</button>
+          </div>
+        </div>
+
+        <!-- Rice Mill Calculator -->
+        <div class="rice-calc-card">
+          <h3><i class="fas fa-wheat-awn"></i> Rice Mill Calculator</h3>
+          <div class="rice-calc-grid">
+            <div class="form-group">
+              <label>Quantity (kg)</label>
+              <input type="number" id="rcQty" class="form-input" placeholder="kg..." oninput="calcRice()"/>
+            </div>
+            <div class="form-group">
+              <label>Rate (₹/kg)</label>
+              <input type="number" id="rcRate" class="form-input" placeholder="₹ rate..." oninput="calcRice()"/>
+            </div>
+            <div class="form-group">
+              <label>Discount (%)</label>
+              <input type="number" id="rcDiscount" class="form-input" placeholder="0%" oninput="calcRice()"/>
+            </div>
+            <div class="form-group">
+              <label>Extra Charges (₹)</label>
+              <input type="number" id="rcExtra" class="form-input" placeholder="₹ 0" oninput="calcRice()"/>
+            </div>
+          </div>
+          <div class="rice-calc-result" id="riceCalcResult">
+            <div class="rc-row"><span>Subtotal:</span><span id="rcSubtotal">₹ 0</span></div>
+            <div class="rc-row"><span>Discount:</span><span id="rcDiscountAmt">- ₹ 0</span></div>
+            <div class="rc-row"><span>Extra Charges:</span><span id="rcExtraAmt">+ ₹ 0</span></div>
+            <div class="rc-row total-row"><span>💰 Total:</span><span id="rcTotal">₹ 0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <p>🌾 Kushwaha Rice Mill &copy; 2025 | Developed with ❤️</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
